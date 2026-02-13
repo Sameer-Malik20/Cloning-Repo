@@ -1,0 +1,10 @@
+numpy
+faster-whisper
+flask
+requests
+websockets
+
+# Silero VAD requirements
+torch
+soundfile
+numpy

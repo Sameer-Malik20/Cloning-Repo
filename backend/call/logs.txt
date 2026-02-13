@@ -1,0 +1,170 @@
+EXECUTE [depth=1] sofia/internal/1000@192.168.56.1 playback(/tmp/tts_00e3dbb283b4d1e476e1914767bd29bf.wav)
+2026-02-11 17:25:14.247880 71.93% [DEBUG] switch_ivr_play_say.c:1564 Codec Activated L16@8000hz 1 channels 20ms
+2026-02-11 17:25:18.768190 60.77% [DEBUG] sofia.c:7493 Channel sofia/internal/1000@192.168.56.1 entering state [received][100]
+2026-02-11 17:25:18.768190 60.77% [DEBUG] sofia.c:7503 Remote SDP:
+v=0
+o=- 3931327228 2 IN IP4 192.168.56.1
+s=PhonerLite/3.36
+c=IN IP4 192.168.56.1
+t=0 0
+m=audio 5060 RTP/AVP 0
+a=rtpmap:0 PCMU/8000
+a=rtcp:5060
+a=ssrc:2088652700 cname:1000@192.168.56.1
+
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5524 Audio Codec Compare [PCMU:0:8000:20:64000:1]/[opus:116:48000:20:0:1]
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5524 Audio Codec Compare [PCMU:0:8000:20:64000:1]/[G722:9:8000:20:64000:1]
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5524 Audio Codec Compare [PCMU:0:8000:20:64000:1]/[PCMU:0:8000:20:64000:1]
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5586 Audio Codec Compare [PCMU:0:8000:20:64000:1] ++++ is saved as a match
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5524 Audio Codec Compare [PCMU:0:8000:20:64000:1]/[PCMA:8:8000:20:64000:1]
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5825 No 2833 in SDP. Liberal DTMF mode adding 101 as telephone-event.
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:5854 sofia/internal/1000@192.168.56.1 Set 2833 dtmf send payload to 101 recv payload to 101
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:8646 Audio params changed for sofia/internal/1000@192.168.56.1 from 127.0.0.1:5134 to 192.168.56.1:5060
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:8658 AUDIO RTP [sofia/internal/1000@192.168.56.1] 192.168.56.101 port 31020 -> 192.168.56.1 port 5060 codec: 0 ms: 20
+2026-02-11 17:25:18.768190 60.77% [DEBUG] switch_core_media.c:8687 AUDIO RTP CHANGING DEST TO: [192.168.56.1:5060]
+2026-02-11 17:25:18.768190 60.77% [DEBUG] sofia.c:8449 Processing updated SDP
+2026-02-11 17:25:18.768190 60.77% [DEBUG] sofia.c:7493 Channel sofia/internal/1000@192.168.56.1 entering state [completed][200]
+2026-02-11 17:25:18.788079 60.77% [DEBUG] sofia.c:7493 Channel sofia/internal/1000@192.168.56.1 entering state [ready][200]
+2026-02-11 17:25:18.808296 60.77% [DEBUG] switch_rtp.c:7710 Correct audio ip/port confirmed.
+2026-02-11 17:25:18.808296 60.77% [DEBUG] switch_core_io.c:448 Setting BUG Codec PCMU:0
+2026-02-11 17:25:47.493731 17.03% [DEBUG] switch_ivr_play_say.c:2013 done playing file /tmp/tts_00e3dbb283b4d1e476e1914767bd29bf.wav
+2026-02-11 17:25:58.268253 17.60% [NOTICE] sofia.c:1065 Hangup sofia/internal/1000@192.168.56.1 [CS_EXECUTE] [NORMAL_CLEARING]
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_session.c:2983 sofia/internal/1000@192.168.56.1 skip receive message [APPLICATION_EXEC_COMPLETE] (channel is hungup already)
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:647 (sofia/internal/1000@192.168.56.1) State EXECUTE going to sleep
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:581 (sofia/internal/1000@192.168.56.1) Running State Change CS_HANGUP (Cur 1 Tot 19)
+2026-02-11 17:25:58.326784 17.60% [INFO] mod_audio_stream.c:37 Got SWITCH_ABC_TYPE_CLOSE.
+2026-02-11 17:25:58.326784 17.60% [DEBUG] audio_streamer_glue.cpp:1130 (1cabeafd-0565-46c3-aef9-fbf0d826963f) stream_session_cleanup
+2026-02-11 17:25:58.326784 17.60% [INFO] audio_streamer_glue.cpp:731 1cabeafd-0565-46c3-aef9-fbf0d826963f destroy_tech_pvt
+2026-02-11 17:25:58.326784 17.60% [INFO] audio_streamer_glue.cpp:1150 (1cabeafd-0565-46c3-aef9-fbf0d826963f) stream_session_cleanup: connection closed
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_media_bug.c:1326 Removing BUG from sofia/internal/1000@192.168.56.1
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:844 (sofia/internal/1000@192.168.56.1) Callstate Change ACTIVE -> HANGUP
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:846 (sofia/internal/1000@192.168.56.1) State HANGUP
+2026-02-11 17:25:58.326784 17.60% [DEBUG] mod_sofia.c:469 Channel sofia/internal/1000@192.168.56.1 hanging up, cause: NORMAL_CLEARING
+2026-02-11 17:25:58.326784 17.60% [DEBUG] audio_streamer_glue.cpp:278 disconnecting...
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:59 sofia/internal/1000@192.168.56.1 Standard HANGUP, cause: NORMAL_CLEARING
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:846 (sofia/internal/1000@192.168.56.1) State HANGUP going to sleep
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:616 (sofia/internal/1000@192.168.56.1) State Change CS_HANGUP -> CS_REPORTING
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:581 (sofia/internal/1000@192.168.56.1) Running State Change CS_REPORTING (Cur 1 Tot 19)
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:932 (sofia/internal/1000@192.168.56.1) State REPORTING
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:168 sofia/internal/1000@192.168.56.1 Standard REPORTING, cause: NORMAL_CLEARING
+2026-02-11 17:25:58.326784 17.60% [DEBUG] switch_core_state_machine.c:932 (sofia/internal/1000@192.168.56.1) State REPORTING going to sleep
+2026-02-11 17:25:58.348626 17.60% [DEBUG] switch_core_state_machine.c:607 (sofia/internal/1000@192.168.56.1) State Change CS_REPORTING -> CS_DESTROY
+2026-02-11 17:25:58.348626 17.60% [DEBUG] switch_core_session.c:1748 Session 19 (sofia/internal/1000@192.168.56.1) Locked, Waiting on external entities
+2026-02-11 17:25:58.348626 17.60% [NOTICE] switch_core_session.c:1766 Session 19 (sofia/internal/1000@192.168.56.1) Ended
+2026-02-11 17:25:58.348626 17.60% [NOTICE] switch_core_session.c:1770 Close Channel sofia/internal/1000@192.168.56.1 [CS_DESTROY]
+2026-02-11 17:25:58.348626 17.60% [DEBUG] switch_core_state_machine.c:735 (sofia/internal/1000@192.168.56.1) Running State Change CS_DESTROY (Cur 0 Tot 19)
+2026-02-11 17:25:58.348626 17.60% [DEBUG] switch_core_state_machine.c:745 (sofia/internal/1000@192.168.56.1) State DESTROY
+2026-02-11 17:25:58.348626 17.60% [DEBUG] mod_sofia.c:380 sofia/internal/1000@192.168.56.1 SOFIA DESTROY
+2026-02-11 17:25:58.348626 17.60% [DEBUG] switch_core_state_machine.c:175 sofia/internal/1000@192.168.56.1 Standard DESTROY
+2026-02-11 17:25:58.348626 17.60% [DEBUG] switch_core_state_machine.c:745 (sofia/internal/1000@192.168.56.1) State DESTROY going to sleep
+freeswitch@ubuntu-voip> 
+sameer@ubuntu-voip:~/Calling_AI_AGENNT/backend$ node server.js
+[dotenv@17.2.4] injecting env (12) from .env -- tip: 🔐 prevent building .env in docker: https://dotenvx.com/prebuild
+[dotenv@17.2.4] injecting env (16) from .env.streaming -- tip: 🔄 add secrets lifecycle management: https://dotenvx.com/ops
+{"level":30,"time":1770830707041,"pid":22148,"hostname":"ubuntu-voip","msg":"Initializing cluster with 2 workers"}
+{"level":30,"time":1770830707049,"pid":22148,"hostname":"ubuntu-voip","msg":"Initializing distributed session manager..."}
+[NODE] Connected to Python STT Engine
+{"level":30,"time":1770830707194,"pid":22148,"hostname":"ubuntu-voip","msg":"Connected to Redis for session storage"}
+{"level":30,"time":1770830707229,"pid":22148,"hostname":"ubuntu-voip","msg":"Job queues initialized"}
+{"level":30,"time":1770830707229,"pid":22148,"hostname":"ubuntu-voip","msg":"Distributed session manager ready"}
+[DEBUG] FreeSWITCH Connection Established
+[17:25:07.235] INFO (22148): VAD processor initialized (Silero WS: ws://127.0.0.1:8091)
+[17:25:07.242] INFO (22148): WebSocket server listening on port 8080
+Connected to Local MongoDB
+[17:25:07.536] INFO (22148):
+    event: "vad_connected"
+    url: "ws://127.0.0.1:8091"
+{"level":30,"time":1770830707854,"pid":22148,"hostname":"ubuntu-voip","msg":"Piper TTS available"}
+[17:25:07.040] INFO (22148): 
+╔════════════════════════════════════════════════════════════╗
+║     STREAMING AI CALLING AGENT - Production Grade         ║
+║     Ubuntu Linux • FreeSWITCH • Real-time Audio            ║
+╚════════════════════════════════════════════════════════════╝
+        
+[SYSTEM] Orchestrator linked to FreeSWITCH Handler
+[17:25:07.040] INFO (22148): Initializing streaming orchestrator...
+[17:25:07.040] INFO (22148): [INIT] Starting session manager...
+[17:25:07.229] INFO (22148): [INIT] Starting audio server...
+[17:25:07.700] INFO (22148): [INIT] Starting TTS dispatcher...
+[17:25:07.854] INFO (22148): [INIT] Initializing LLM wrapper...
+[17:25:07.854] INFO (22148): [INIT] Connecting to FreeSWITCH...
+[17:25:07.855] INFO (22148): [INIT] Starting API server...
+[17:25:07.857] INFO (22148): [INIT] ✓ Streaming orchestrator initialized successfully
+[17:25:07.863] INFO (22148): [API] Server listening on port 3000
+[17:25:07.700] INFO (22148): Connected to Redis
+[17:25:07.700] INFO (22148): Streaming audio server started
+[17:25:07.038] INFO (22148): Backend server running on all interfaces on port 5000
+[17:25:07.039] INFO (22148): Initializing streaming orchestrator...
+[17:25:07.862] INFO (22148): ✓ Streaming pipeline initialized and ready
+[17:25:08.014] INFO (22148): [FSW] Connected to FreeSWITCH
+It is highly recommended to use a minimum Redis version of 6.2.0
+             Current: 6.0.16
+It is highly recommended to use a minimum Redis version of 6.2.0
+             Current: 6.0.16
+[CAMPAIGN] Preparing call to: 1000
+[FS-EXECUTE] originate {origination_caller_id_number=9876543210,hangup_after_bridge=true}user/1000@10.0.3.15 &park
+[FS-RESPONSE] +OK 1cabeafd-0565-46c3-aef9-fbf0d826963f
+
+[FS-DEBUG] Detected isFollowUp: false (Header: null)
+
+[SYSTEM] New Call Detected: 1cabeafd-0565-46c3-aef9-fbf0d826963f (LeadID: N/A, Campaign: N/A, FollowUp: false)
+[PARALLEL-START] Starting streaming capture for 1cabeafd-0565-46c3-aef9-fbf0d826963f immediately
+[ULTRA-LOW-LATENCY] Starting mod_audio_stream: uuid_audio_stream 1cabeafd-0565-46c3-aef9-fbf0d826963f start ws://127.0.0.1:8080/1cabeafd-0565-46c3-aef9-fbf0d826963f mono 8k
+[STREAM-START] Response: +OK Success
+
+[TTS-PLAYBACK] Playing: /tmp/tts_00e3dbb283b4d1e476e1914767bd29bf.wav
+[17:25:13.968] INFO (22148):
+    event: "client_connected"
+    sessionId: "1cabeafd-0565-46c3-aef9-fbf0d826963f"
+    remoteIp: "::ffff:127.0.0.1"
+[17:25:13.978] INFO (22148):
+    event: "session_created"
+    sessionId: "1cabeafd-0565-46c3-aef9-fbf0d826963f"
+    metadata: {
+      "sessionId": "1cabeafd-0565-46c3-aef9-fbf0d826963f",
+      "remoteIp": "::ffff:127.0.0.1",
+      "timestamp": "2026-02-11T17:25:13.968Z",
+      "path": "/1cabeafd-0565-46c3-aef9-fbf0d826963f"
+    }
+[17:25:13.979] INFO (22148): VAD processor initialized (Silero WS: ws://127.0.0.1:8091)
+[17:25:14.002] INFO (22148):
+    event: "vad_connected"
+    url: "ws://127.0.0.1:8091"
+[17:25:32.028] WARN (22148):
+    event: "backpressure_start"
+    sessionId: "1cabeafd-0565-46c3-aef9-fbf0d826963f"
+    bufferStats: {
+      "size": 240,
+      "maxFrames": 300,
+      "utilization": "80.00%",
+      "timestamp": 1770830732022
+    }
+[17:25:37.859] INFO (22148): [METRICS] {"timestamp":"2026-02-11T17:25:37.859Z","audio_sessions":1,"tts_active":0,"memory_mb":48}
+[TTS-PLAYBACK] Complete for 1cabeafd-0565-46c3-aef9-fbf0d826963f
+[HANGUP-EVENT] Call 1cabeafd-0565-46c3-aef9-fbf0d826963f ended. Cause: NORMAL_CLEARING
+[17:25:58.479] INFO (22148):
+    event: "session_closed"
+    sessionId: "1cabeafd-0565-46c3-aef9-fbf0d826963f"
+    isActive: false
+    duration: "44.50s"
+    frameCount: 575
+    frameRate: "12.92 fps"
+    errors: 0
+    backpressure: true
+    bufferStats: {
+      "size": 0,
+      "maxFrames": 300,
+      "utilization": "0.00%",
+      "timestamp": 1770830758389
+    }
+    metadata: {
+      "sessionId": "1cabeafd-0565-46c3-aef9-fbf0d826963f",
+      "remoteIp": "::ffff:127.0.0.1",
+      "timestamp": "2026-02-11T17:25:13.968Z",
+      "path": "/1cabeafd-0565-46c3-aef9-fbf0d826963f"
+    }
+[17:25:58.479] INFO (22148):
+    event: "client_disconnected"
+    sessionId: "1cabeafd-0565-46c3-aef9-fbf0d826963f"
+[17:26:07.860] INFO (22148): [METRICS] {"timestamp":"2026-02-11T17:26:07.860Z","audio_sessions":0,"tts_active":0,"memory_mb":45}
+[17:26:37.863] INFO (22148): [METRICS] {"timestamp":"2026-02-11T17:26:37.863Z","audio_sessions":0,"tts_active":0,"memory_mb":39}

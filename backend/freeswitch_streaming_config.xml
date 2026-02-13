@@ -1,0 +1,220 @@
+<!-- FreeSWITCH Configuration for Streaming Audio Fork -->
+<!-- Location: $FS_ROOT/conf/dialplan/public/02_streaming_route.xml -->
+
+<!-- 
+  STREAMING ARCHITECTURE - FREESWITCH CONFIGURATION
+  
+  This dialplan routes incoming calls to the streaming pipeline.
+  Audio is forked in real-time to WebSocket server via mod_audio_fork.
+  
+  OS: Ubuntu Linux
+  FreeSWITCH Version: 1.10.9+
+-->
+
+<include>
+  <context name="public">
+    
+    <!-- Streaming AI Call Route -->
+    <extension name="ai_calling_streaming" language="javascript">
+      <condition field="destination_number" expression="^(.*?)$">
+        
+        <!-- 1. ANSWER THE CALL -->
+        <action application="answer" />
+        
+        <!-- 2. SET AUDIO PARAMETERS -->
+        <!-- Force 16kHz mono for optimal STT accuracy -->
+        <action application="set" data="RECORD_STEREO=false" />
+        <action application="set" data="RECORD_RATE=16000" />
+        <action application="set" data="media_mix_inbound_outbound_audio=false" />
+        
+        <!-- 3. ENABLE MOD_AUDIO_FORK - Stream audio to WebSocket server -->
+        <!-- 
+          Parameters:
+          - event_stream_prefix: Unique identifier for this session (call_uuid)
+          - listen_ip: WebSocket server IP (127.0.0.1 for same machine)
+          - listen_port: WebSocket server port (8080)
+          
+          Format: uuid://listen_ip:listen_port/event_stream_prefix
+          
+          This creates real-time bidirectional audio streaming:
+          - INBOUND: Caller audio → WebSocket (STT pipeline)
+          - OUTBOUND: TTS audio ← WebSocket (AI response)
+        -->
+        <action application="audio_fork" 
+                data="event_stream=uuid://127.0.0.1:8080/${uuid}" />
+        
+        <!-- 4. SET CALL METADATA -->
+        <action application="set" data="caller_id_name=${caller_id_name}" />
+        <action application="set" data="caller_id_number=${caller_id_number}" />
+        <action application="set" data="call_start_time=${strftime(%Y-%m-%d %H:%M:%S)}" />
+        
+        <!-- 5. LOG CALL INITIATION -->
+        <action application="log" 
+                data="INFO Session started: ${uuid} from ${caller_id_number}" />
+        
+        <!-- 6. PARK CALL - Wait for streaming engine to handle -->
+        <!-- 
+          FreeSWITCH will now:
+          1. Fork audio to WebSocket endpoint
+          2. Keep channel alive while streaming
+          3. Wait for playback commands from WebSocket
+          4. Loop/park until AI response is ready
+        -->
+        <action application="park" />
+        
+      </condition>
+    </extension>
+    
+    <!-- 
+    ALTERNATIVE ROUTE: Debug/Test Mode 
+    Use this to verify audio streaming without full AI pipeline
+    -->
+    <extension name="streaming_debug" language="javascript">
+      <condition field="destination_number" expression="^9999$">
+        
+        <action application="answer" />
+        
+        <!-- Echo caller's audio back (debugging) -->
+        <action application="audio_fork" 
+                data="event_stream=uuid://127.0.0.1:8080/debug_${uuid}" />
+        
+        <!-- Play test message -->
+        <action application="playback" 
+                data="say:You are now in streaming debug mode. Your audio is being captured." />
+        
+        <action application="park" />
+        
+      </condition>
+    </extension>
+    
+    <!-- 
+    ROUTE: Direct call forwarding (optional)
+    If you want to forward to external numbers
+    -->
+    <extension name="forward_streaming" language="javascript">
+      <condition field="destination_number" expression="^([0-9]{10})$">
+        
+        <action application="audio_fork" 
+                data="event_stream=uuid://127.0.0.1:8080/${uuid}" />
+        
+        <!-- Bridge to external SIP number -->
+        <action application="bridge" 
+                data="sofia/external/sip:$1@${sip_provider}" />
+        
+      </condition>
+    </extension>
+    
+  </context>
+</include>
+
+<!-- 
+MOD_AUDIO_FORK MODULE CONFIGURATION
+Location: $FS_ROOT/conf/autoload_configs/mod_audio_fork.conf.xml
+-->
+
+<configuration name="mod_audio_fork.conf" description="Audio Fork Configuration">
+  <settings>
+    <!-- Enable audio forking globally -->
+    <param name="enabled" value="true" />
+    
+    <!-- WebSocket server endpoint -->
+    <!-- Change these if WebSocket server runs on different host/port -->
+    <param name="listen_ip" value="127.0.0.1" />
+    <param name="listen_port" value="8080" />
+    
+    <!-- Audio frame parameters -->
+    <!-- 20ms frames at 16kHz = 320 samples -->
+    <param name="frame_size" value="320" />
+    <param name="sample_rate" value="16000" />
+    <param name="channels" value="1" /> <!-- Mono -->
+    
+    <!-- Buffer settings -->
+    <param name="buffer_size" value="10" /> <!-- 10 frames = 200ms buffer -->
+    <param name="max_buffer" value="50" /> <!-- Max 50 frames = 1000ms -->
+    
+    <!-- Connection settings -->
+    <param name="connection_timeout" value="5000" /> <!-- 5 seconds -->
+    <param name="reconnect_attempts" value="3" />
+    <param name="reconnect_interval" value="1000" /> <!-- 1 second -->
+    
+    <!-- Logging -->
+    <param name="debug_level" value="3" /> <!-- 0=off, 5=max -->
+    <param name="log_to_file" value="/var/log/freeswitch/audio_fork.log" />
+    
+  </settings>
+</configuration>
+
+<!--
+INSTALLATION & SETUP STEPS (Ubuntu Linux)
+==============================================
+
+1. VERIFY MOD_AUDIO_FORK IS COMPILED
+   # Check if module exists
+   $ ls -la /usr/lib/freeswitch/mod/mod_audio_fork.so
+   
+   # If not present, recompile FreeSWITCH
+   $ cd ~/freeswitch
+   $ ./configure
+   $ make mod_audio_fork
+   $ make mod_audio_fork-install
+
+2. ENABLE MOD_AUDIO_FORK IN FREESWITCH
+   # Edit module load configuration
+   $ sudo nano /etc/freeswitch/autoload_configs/modules.conf.xml
+   
+   # Add this line (if not present):
+   # <load module="mod_audio_fork"/>
+
+3. RELOAD FREESWITCH
+   $ sudo service freeswitch restart
+   
+   # Or from fs_cli:
+   > reloadxml
+   > load mod_audio_fork
+
+4. VERIFY CONFIGURATION
+   $ sudo freeswitch -ddddd -T console
+   
+   # You should see:
+   # [DEBUG] mod_audio_fork: Listening on 127.0.0.1:8080
+
+5. TEST AUDIO FORK
+   # Make a call to 9999 (debug route)
+   # Monitor WebSocket connections:
+   $ netstat -tuln | grep 8080
+   $ ss -tuln | grep LISTEN | grep 8080
+
+6. CHECK LOGS
+   $ tail -f /var/log/freeswitch/console.log
+   $ tail -f /var/log/freeswitch/audio_fork.log
+
+KEY DIALPLAN VARIABLES (Available in audio stream):
+=====================================================
+${uuid}                   - Unique call ID
+${caller_id_number}       - Caller phone number
+${caller_id_name}         - Caller name (if available)
+${destination_number}     - Called number
+${strftime(%Y-%m-%d %H:%M:%S)}  - Timestamp
+${sip_from_user}          - SIP From user
+${sip_from_domain}        - SIP From domain
+${variable_name}          - Custom variable (set via <action>)
+${sip_h_X-Custom-Header}  - Custom SIP headers
+
+AUDIO FRAME FORMAT:
+===================
+- Codec: Linear PCM (L16)
+- Sample Rate: 16000 Hz (16kHz)
+- Channels: 1 (Mono)
+- Bit Depth: 16 bits
+- Frame Size: 320 samples = 20ms
+- Byte size: 640 bytes per frame
+- Frame rate: 50 frames/second
+
+PERFORMANCE NOTES:
+==================
+- Audio fork operates at kernel level (minimal latency)
+- Each call uses ~1MB per minute of audio (16kHz mono)
+- Typical RTT: < 50ms local, depends on WebSocket server
+- Supports unlimited concurrent forks (limited by RAM/CPU)
+- Use backpressure in WebSocket consumer (see Node.js server)
+-->

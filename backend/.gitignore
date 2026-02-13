@@ -1,0 +1,16 @@
+# Environment
+.env
+.env.local
+
+# AI & Media
+temp_recordings/
+piper/
+whisper/
+*.wav
+*.mp3
+*.pcm
+*.log
+
+# Dependencies
+node_modules/
+dist/
